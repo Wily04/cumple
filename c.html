@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🎂 Feliz Cumpleaños 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3em;
+      font-weight: 700;
+      background-image: linear-gradient(90deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 8px rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2em;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 2px 2px 6px rgba(255, 182, 193, 0.6);
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.3em;
+      font-weight: 400;
+      color: #ddd;
+      line-height: 1.6;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+      margin-bottom: 15px;
+    }
+
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #content {
+      max-width: 80%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      margin-bottom: 20px;
+    }
+
+    #content.show {
+      opacity: 1;
+    }
+
+    video, img {
+      max-width: 80%;
+      max-height: 60vh;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 40px;
+      color: white;
+      opacity: 0.6;
+      transition: opacity 0.3s, transform 0.2s;
+    }
+
+    .nav-btn:hover {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.2);
+    }
+
+    #prev-btn { left: 30px; }
+    #next-btn { right: 30px; }
+
+    #start-btn {
+      background: none;
+      color: white;
+      border: 1px solid white;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+
+    #start-btn:hover {
+      background: white;
+      color: black;
+    }
+
+    #slide-menu {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      max-width: 800px;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .menu-card {
+      width: 120px;
+      height: 100px;
+      border: 1px solid #fff;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0.8;
+      transition: all 0.3s;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .menu-card:hover {
+      background: #fff;
+      color: #111;
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .menu-number {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .menu-preview {
+      font-size: 12px;
+      opacity: 0.8;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <div id="slide-menu"></div>
+
+  <button id="prev-btn" class="nav-btn" style="display:none;">◀</button>
+  <button id="next-btn" class="nav-btn" style="display:none;">▶</button>
+
+  <audio id="bg-music" src="cancion.mp3" loop></audio>
+  <button id="start-btn">🎁 Iniciar Cumpleaños 🎁</button>
+
+  <script>
+    const slides = [
+      "<h2> Buenos días tu 😁</h2>",
+      "<h2> 23 de septiembre del 2007, mira que interesante, hoy es 23 de septiembre también </h2>",
+      "<h2> Pero 18 años después </h2>",
+      "<h2> ¿Qué montón de tiempo no? </h2>",
+      "<h2> Cuantas cosas no pudieron haber pasado </h2>",
+      "<h2> Cuantas cosas se vivieron </h2>",
+      "<h2> Hey… 😧 </h2>",
+      "<h2> ¿Como así? </h2>",
+      "<h2> ¿Esa fecha naciste vos? 😯 </h2>",
+      "<h2> No puede ser </h2>",
+      "<h2> JAJAJAJA </h2>",
+      "<h2> Ya hablando enserio Emi </h2>",
+      "<h2> Muchas felicidades ✨</h2>",
+      "<h2> No hay día más especial que este </h2>",
+      "<h2> Un día solo para ti </h2>",
+      "<h2> En el que todas las personas que te importan y están en tu vida te recuerdan y te piensan con esa huella que dejas en cada uno 💫 </h2>",
+      "<h2> Todas las acciones que haces y los gestos te hacen la hermosa persona que sos </h2>",
+      "<h2> Esta vida, esta vida tan hermosa que tienes por delante apenas comienza, apenas va por esos pasitos pequeños de bebé que te van a llevar a lo más alto ✨ </h2>",
+      "<h2> Una persona capaz, que sabe aprender, que sabe quererse, que le importan los demás y por sobre todo que busca ser mejor cada día  </h2>",
+      "<h2> … </h2>",
+      "<h2> Pero tranquila, que todos tenemos malos días, todos podemos caer, pero estoy más seguro que nunca que TÚ siempre te levantas </h2>",
+      "<h2> Emi... </h2>",
+      "<h1> Mi querida Emi </h1>",
+      "<h2> Siempre me dices que soy una persona muy sociable </h2>",
+      "<h2> Que conozco mucha gente </h2>",
+      "<h2> Pero sabes </h2>",
+      "<h2> Se que nunca voy a poder dejar la huella que dejas tú en las personas cuando te conocen </h2>",
+      "<h2> Sos sonriente 😁 </h2>",
+      "<h2> Tratas lindo a las personas y buscas conocerles 🙋‍♀️ </h2>",
+      "<h2> Muestras tu forma de ser tal y como sos 💆‍♀️ </h2>",
+      "<h1> Sos única Emi  </h1>",
+      "<h2> Se que las personas son malas </h2>",
+      "<h2> Que es difícil confiar </h2>",
+      "<h2> Que es difícil querer </h2>",
+      "<h2> Pero a pesar de todo siempre saludas con una sonrisa </h2>",
+      "<h2> Siempre hablas con la gente e intentas dar lo mejor de vos con cada quien </h2>",
+      "<h2> Eso no lo logra cualquiera </h2>",
+      "<h2> Tú si </h2>",
+      "<h2> Y eso te hace especial </h2>",
+      "<h2> … </h2>",
+      "<h2> Por cierto, jsjs </h2>",
+      "<h2> Hubo alguien que te extrañó muchísimo 👀 </h2>",
+      "<h2> Y creo que te gustará saber quien </h2>",
+      "<h2> Es Pablo, dice que extraña mucho ver tu carita jsjsjs </h2>",
+      "<h2> Recordá que estas apartada para el jajaja </h2>",
+      "<h2> No pero ya enserio </h2>",
+      "<h1> Hay alguien que de verdad te ha extrañado </h1>",
+      "<img src='gato1.png' alt='Tu Gordo'>",
+      "<h2> Piensa mucho en vos tu gordo </h2>",
+      "<h2> Y también te quería desear un feliz cumpleaños </h2>",
+      "<h2> Donde está, él te quería desear un feliz cumpleaños </h2>",
+      "<h2> Que lo recuerdes como ese compañero de vida que estuvo allí en tus buenos y malos momentos </h2>",
+      "<h2> A quien abrazaste cuando no tenías a quien abrazar  </h2>",
+      "<h2> Él sabe lo que te dolió que él mismo se fuera </h2>",
+      "<h2> Pero también quiere que vos estes bien </h2>",
+      "<h2> Y que siempre que necesites ayuda, te sientas sola o mal </h2>",
+      "<h2> Lo recuerdes… </h2>",
+      "<img src='gato2.png' alt='Te ama <3'>",
+      "<h1> Ya que él te va a recordar siempre con amor 🫶 </h1>",
+      "<h2> … </h2>",
+      "<h2> Se que la vida no es nada fácil </h2>",
+      "<h2> Que a veces se pierde (dímelo a mi jaja) </h2>",
+      "<h2> Que a veces se gana  </h2>",
+      "<h2> Pero siempre recuerda... </h2>",
+      "<h2> Que, más que una persona, hay alguien que siempre está </h2>",
+      "<h1> Y es Dios ✨ </h1>",
+      "<h2> Nunca te alejes de el </h2>",
+      "<h2> A veces tenemos tanto para perder </h2>",
+      "<h2> Siempre </h2>",
+      "<h2> Pero, solo confiando en Dios te puedes dar cuenta de cuanto más tenemos para ganar </h2>",
+      "<h2> Como dicen por allí, eso que pierdes no se compara a lo que Dios tendrá pa ti </h2>",
+      "<h2> Se que por muy difíciles que se pongan las cosas </h2>",
+      "<h2> Y en el momento en el que más sientes que él no escucha </h2>",
+      "<h2> Es cuando el más cerca está </h2>",
+      "<h2> Sea lo que sea Emi </h2>",
+      "<h1> No te rindas ✨ </h1>",
+      "<h2> Hay mucho más allá afuera para ti </h2>",
+      "<h2> Y siéndote muy honesto </h2>",
+      "<h2> El mundo no está preparado jsjsjs </h2>",
+      "<h2> HEY </h2>",
+      "<h2> Y yo sé que vas a pensar “No está preparado para lidiar con una mujer tan complicada como yo” </h2>",
+      "<h2> Pero noooo, no me refiero a eso jahsha (Solo un poquito jsjsjs 😉) </h2>",
+      "<h2> El mundo no está preparado para verte brillar como a nadie </h2>",
+      "<h2> Pero adivina que  </h2>",
+      "<h1> ✨VAS A BRILLAR ✨ </h1>",
+      "<h2> Te mereces todo </h2>",
+      "<h2> Y tranquila, a veces pasa </h2>",
+      "<h2> Puedes haber tratado mal a alguien un día </h2>",
+      "<h2> O sentir que no estabas siendo amable con alguien </h2>",
+      "<h2> Puedes echarte la culpa de algo que capaz y no fue tu culpa </h2>",
+      "<h2> Pero siempre sentirte mal </h2>",
+      "<h2> Pero eso es algo que a todos nos puede pasar </h2>",
+      "<h2> Y eso no quita que seas la maravilla de persona que sos </h2>",
+      "<h2> Y que merezcas todo, todo lo mejor que las personas puedan ofrecerte </h2>",
+      "<h2> Mereces lo mejor ✨ </h2>",
+      "<h2> No tengo flores para ti </h2>",
+      "<h2> Aunque me hubiera gustado darte un ramo grande grande, GIGANTE </h2>",
+      "<h2> Así de grande -> </h2>",
+      "<img src='ramo1.jpg' alt='Te ama <3'>",
+      "<h2> Y uno así el 21 de septiembre -> </h2>",
+      "<img src='ramo2.jpg' alt='Te ama <3'>",
+      "<h2> Pero por este medio solo te puedo ofrecer muchas flores digitales como estas -> </h2>",
+      "<h2> 🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸 </h2>",
+      "<h2> Pero más -> </h2>",
+      "<h2> 🏵️🪷🌸💮🌷🌹💮🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸 </h2>",
+      "<h2> No, MUCHAS MÁS -> </h2>",
+      "<h2> 🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸🏵️🪷🌸💮🌷🌹💮🌸🪷🌹🌷🪷💮🪷🏵️🪷🌸🌷🌷💮🌸🌷🌹🌸🪷🏵️💮🌷🪷🌷🌹🌷🌸 </h2>",
+      "<h2> Jsjsjsjs, talvez exageré un poquito </h2>",
+      "<h2> Nah </h2>",
+      "<h2> Te mereces eso y más </h2>",
+      "<h1> Emi… </h1>",
+      "<h2> La vida hay que disfrutarla </h2>",
+      "<h2> Pero realmente disfrutarla </h2>",
+      "<h2> No sabemos si mañana estaremos o no </h2>",
+      "<h2> Y la idea es que si el día de mañana Dios decide que ya no… </h2>",
+      "<h2> Que cuando el pregunte “¿Emi, disfrutaste tu vida?” </h2>",
+      "<h2> Tu digas que si con esa sonrisa tan bella </h2>",
+      "<h2> Muchas Felicidades enserio </h2>",
+      "<h2> Todo con vos es lindo </h2>",
+      "<h2> Y recalco </h2>",
+      "<h1> TODO </h1>",
+      "<h2> Nose si vayas a ver esto en la mañana </h2>",
+      "<h2> O en la noche </h2>",
+      "<h2> O si de entrada no lo vas a ver jaja… </h2>",
+      "<h2> Pero  </h2>",
+      "<h2> Espero pases o hayas pasado un hermoso, bello, precioso día </h2>",
+      "<h1> Felicidades Emi </h1>",
+      "<h2> Este y un MONTÓN de años más </h2>",
+      "<h2> Felices </h2>",
+      "<h2> Con Dios </h2>",
+      "<h2> Y llenos de esa linda sonrisa que les ofreces a todos, que más que especial, es inolvidable jsjsjs </h2>",
+      "<h1> Emi Yissel </h1>",
+      "<h2> Esto es de mi para ti </h2>",
+      "<video src='corazon.mp4' controls></video>"
+    ];
+
+    const content = document.getElementById("content");
+    const slideMenu = document.getElementById("slide-menu");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const startBtn = document.getElementById("start-btn");
+    const music = document.getElementById("bg-music");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      content.classList.remove("show");
+      setTimeout(() => {
+        content.innerHTML = slides[index];
+        content.classList.add("show");
+      }, 300);
+    }
+
+    function showMenu() {
+      document.body.style.overflow = "auto"; 
+      content.style.display = "none";
+      prevBtn.style.display = "none";
+      nextBtn.style.display = "none";
+      slideMenu.style.display = "flex";
+      slideMenu.innerHTML = "";
+
+      slides.forEach((s, i) => {
+        const div = document.createElement("div");
+        div.classList.add("menu-card");
+
+        const number = document.createElement("div");
+        number.classList.add("menu-number");
+        number.textContent = i + 1;
+
+        const preview = document.createElement("div");
+        preview.classList.add("menu-preview");
+        // sacar texto plano y recortarlo
+        preview.textContent = s.replace(/<[^>]+>/g, "").slice(0, 20) + (s.length > 20 ? "..." : "");
+
+        div.appendChild(number);
+        div.appendChild(preview);
+
+        div.addEventListener("click", () => {
+          currentSlide = i;
+          slideMenu.style.display = "none";
+          content.style.display = "block";
+          prevBtn.style.display = "block";
+          nextBtn.style.display = "block";
+          showSlide(currentSlide);
+        });
+
+        slideMenu.appendChild(div);
+      });
+    }
+
+    startBtn.addEventListener("click", () => {
+      music.play();
+      startBtn.style.display = "none";
+      prevBtn.style.display = "block";
+      nextBtn.style.display = "block";
+      showSlide(currentSlide);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      } else {
+        showMenu();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    });
+  </script>
+</body>
+</html>
