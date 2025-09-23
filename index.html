@@ -228,6 +228,7 @@
       "<h2> Lo recuerdes… </h2>",
       "<img src='gato2.png' alt='Te ama <3'>",
       "<h1> Ya que él te va a recordar siempre con amor 🫶 </h1>",
+      "<video src='gatoniña.mp4' controls></video>",
       "<h2> … </h2>",
       "<h2> Se que la vida no es nada fácil </h2>",
       "<h2> Que a veces se pierde (dímelo a mi jaja) </h2>",
@@ -300,6 +301,14 @@
       "<h2> Felices </h2>",
       "<h2> Con Dios </h2>",
       "<h2> Y llenos de esa linda sonrisa que les ofreces a todos, que más que especial, es inolvidable jsjsjs </h2>",
+      "<h2> ... </h2>",
+      "<h2> Y respondiendo a tu pregunta de ayer </h2>",
+      "<h2> De “Y eso que se acordó de mi?” </h2>",
+      "<h2> Emi… </h2>",
+      "<h2> No he dejado de pensar en vos </h2>",
+      "<h2> Siempre estás en mi mente </h2>",
+      "<h2> Y en mis oraciones </h2>",
+      "<h2> No sé si tarde, o pronto, pero aquí estoy. </h2>",
       "<h1> Emi Yissel </h1>",
       "<h2> Esto es de mi para ti </h2>",
       "<video src='corazon.mp4' controls></video>"
@@ -319,7 +328,7 @@
       setTimeout(() => {
         content.innerHTML = slides[index];
         content.classList.add("show");
-      }, 300);
+      }, 800);
     }
 
     function showMenu() {
@@ -340,7 +349,6 @@
 
         const preview = document.createElement("div");
         preview.classList.add("menu-preview");
-        // sacar texto plano y recortarlo
         preview.textContent = s.replace(/<[^>]+>/g, "").slice(0, 20) + (s.length > 20 ? "..." : "");
 
         div.appendChild(number);
